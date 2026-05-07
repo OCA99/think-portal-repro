@@ -9,11 +9,29 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
-	"main": "@tanstack/react-start/server-entry",
+	"main": "src/worker.ts",
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"ai": {
+		"binding": "AI"
+	},
+	"upload_source_maps": true,
+	"vars": {},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "FermatThink",
+				"class_name": "FermatThink"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["FermatThink"]
+		}
+	]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
